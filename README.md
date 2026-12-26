@@ -4,6 +4,14 @@ Open source architectural automation tools for Rhino 8, aimed at architecture st
 
 OpenArch-AI starts with small, readable Python scripts that remove repetitive modelling tasks without requiring a programming background. This is a **v0.1.0 starter release**, not an AI service: the current tools are deterministic, run locally and do not require a Claude, OpenAI or other API key.
 
+## v0.2 development preview — drawing production
+
+Run `scripts/05_drawing_toolkit.py` inside Rhino 8 ScriptEditor for a single launcher with eight operations: point-to-point and overall dimensions, plan and section drawings, saved-camera 2D linework, level markers, layer setup and model audit.
+
+See [Drawing toolkit usage and interactive acceptance checklist](docs/DRAWING_TOOLKIT.md). New drawing layers and native dimension objects are additive; source geometry is not intentionally modified. This preview is **not yet interactively verified inside Rhino**, and is not an official stable release. No AI, Codex or API key is needed.
+
+The generic reference grid is no longer in the v0.2 launcher. The standalone v0.1 script is retained for existing users only.
+
 ## Tools
 
 | Script | What it does | Changes the model? |
@@ -11,7 +19,7 @@ OpenArch-AI starts with small, readable Python scripts that remove repetitive mo
 | `01_layer_setup.py` | Adds 12 architectural layers with a restrained colour palette for site, structure, water, section linework and more. Existing layers are left alone. | Adds missing layers |
 | `02_area_schedule.py` | Measures selected closed planar boundaries and exports object IDs, names, layer names and individual areas in m² to CSV. | No geometry changes; writes a new CSV |
 | `03_model_extents.py` | Reports overall X, Y and Z dimensions in metres and a bounding rectangle area. | No geometry changes |
-| `04_plan_grid.py` | Generates a numbered and lettered reference grid at a picked origin using bay spacings in metres. | Adds lines and text dots on a new layer |
+| `04_plan_grid.py` (legacy v0.1 only) | Generates a numbered and lettered reference grid at a picked origin using bay spacings in metres. | Adds lines and text dots on a new layer |
 
 These scripts are useful for early design, housing studies, model organisation and drawing preparation. They use Rhino's own geometry tools and standard library only.
 
@@ -31,7 +39,6 @@ For more details, see [Installation and usage](docs/INSTALL.md) and [Manual Rhin
 ## Example workflow
 
 - Create the layer palette in a blank housing model.
-- Generate a 4 by 3 bay grid with 6 m spacing.
 - Draw closed planar room outlines and give each a meaningful object name.
 - Run the area schedule and open the CSV in Excel, Numbers or a text editor.
 - Select your model geometry and measure its overall extents before preparing a section or drawing.
