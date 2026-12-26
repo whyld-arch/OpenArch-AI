@@ -4,6 +4,12 @@ Open source architectural automation tools for Rhino 8, aimed at architecture st
 
 OpenArch-AI starts with small, readable Python scripts that remove repetitive modelling tasks without requiring a programming background. This is a **v0.1.0 starter release**, not an AI service: the current tools are deterministic, run locally and do not require a Claude, OpenAI or other API key.
 
+## v0.2 development preview — drawing production
+
+Run `scripts/05_drawing_toolkit.py` inside Rhino 8 ScriptEditor for a single launcher with nine operations: point-to-point and overall dimensions, plan and section drawings, saved-camera 2D linework, grids, level markers, layer setup and model audit.
+
+See [Drawing toolkit usage and interactive acceptance checklist](docs/DRAWING_TOOLKIT.md). New drawing layers and native dimension objects are additive; source geometry is not intentionally modified. This preview is **not yet interactively verified inside Rhino**, and is not an official stable release. No AI, Codex or API key is needed.
+
 ## Tools
 
 | Script | What it does | Changes the model? |
