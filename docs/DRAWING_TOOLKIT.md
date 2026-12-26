@@ -1,10 +1,10 @@
 # OpenArch-AI v0.2 development preview
 
-This is an experimental drawing-production toolkit, not a compiled Rhino plug-in or AI service. The original four scripts remain available. No new room annotation feature is included.
+This is an experimental drawing-production toolkit, not a compiled Rhino plug-in or AI service. The original four scripts remain available. No new room annotation feature is included. The generic grid was removed from the launcher; the separate v0.1 script remains for compatibility.
 
 ## Launch
 
-Download the complete development branch ZIP, extract it, open a **copy** of a Rhino 8 model, and run `scripts/05_drawing_toolkit.py` in Rhino's Python 3 ScriptEditor. A native selection dialog lists nine operations. Keep the other scripts in the same directory. No Codex, MCP, API keys or additional Python packages are needed. No automatic saves or exports.
+Download the complete development branch ZIP, extract it, open a **copy** of a Rhino 8 model, and run `scripts/05_drawing_toolkit.py` in Rhino's Python 3 ScriptEditor. A native selection dialog lists eight operations. Keep the other scripts in the same directory. No Codex, MCP, API keys or additional Python packages are needed. No automatic saves or exports.
 
 | Operation | How to use |
 | --- | --- |
@@ -13,7 +13,6 @@ Download the complete development branch ZIP, extract it, open a **copy** of a R
 | Plan | Select geometry, enter world-Z cutting elevation in model units, choose clipping orientation and pick the drawing origin. Produces flattened HLD linework. |
 | Section | Select geometry, pick two horizontally separated points, choose facing and clipping orientation, then pick drawing origin. Produces a vertical clipped drawing. |
 | NamedView | Select geometry and an existing saved camera. Generates a 2D hidden-line drawing without restoring the camera. Existing saved clipping-plane settings are not copied. |
-| Grid | Runs the existing numbered/lettered grid tool. |
 | Level | In Top view of a flattened, full-scale section, pick the zero datum, level point and horizontal label endpoint. Creates a line and editable signed elevation text in metres. |
 | LayerSetup | Runs the original 12-layer palette tool. |
 | Audit | Read-only report including hidden/locked active objects: invalid geometry, open curves and Breps/extrusions, exact geometry matches and distant bounding boxes. |
@@ -29,7 +28,7 @@ Plan/section clipping orientation and Rhino native dialogs require interactive v
 3. Plan at Z=1,200; verify 10,000 × 8,000 cut, correct retained half and cut lineweight; inspect extra box exclusion. Repeat with Flip if reversed.
 4. Section through box middle. Verify 3,000 height, cut and projected layer classification, and reverse facing.
 5. Save two distinct cameras, including a parallel one; generate each view and compare with native Make2D. Verify active viewport and saved views unchanged.
-6. Add a level marker with 3,000 mm datum separation; verify +3.000 m. Run grid and layer setup.
+6. Add a level marker with 3,000 mm datum separation; verify +3.000 m. Run layer setup.
 7. Add identical geometry, an open curve and distant object to a test copy. Confirm audit flags these with IDs and layer names but changes no objects.
 8. Cancel every prompt; verify no new generated objects. Repeat each tool; confirm independent layers. Verify normal Undo, including consecutive Undo operations.
 9. Repeat dimensional and cut checks in a metre-unit test document. Compare source object IDs, geometry, layers and file save state before/after. Record actual failures and fixes rather than claiming unchecked compatibility.
