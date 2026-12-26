@@ -9,6 +9,10 @@ spec.loader.exec_module(drawing)
 
 
 class DrawingTests(unittest.TestCase):
+    def test_launcher_operations(self):
+        self.assertEqual(drawing.OPERATIONS, ("Dimension", "OverallDimensions", "Plan",
+            "Section", "NamedView", "Level", "LayerSetup", "Audit"))
+
     def test_unique_layers(self):
         self.assertEqual(drawing.unique_name("OA_PLAN", lambda n: n in {"OA_PLAN", "OA_PLAN_02"}), "OA_PLAN_03")
 
