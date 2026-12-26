@@ -405,13 +405,15 @@ def audit(Rhino, rs, doc):
     print("Read-only. Open curves/surfaces and far geometry may be intentional.")
 
 
+OPERATIONS = ("Dimension", "OverallDimensions", "Plan", "Section", "NamedView",
+              "Level", "LayerSetup", "Audit")
+
+
 def main():
     import Rhino
     import rhinoscriptsyntax as rs
     import scriptcontext as sc
-    options = ["Dimension", "OverallDimensions", "Plan", "Section", "NamedView",
-               "Grid", "Level", "LayerSetup", "Audit"]
-    choice = rs.ListBox(options, "Choose an architectural drawing tool", "OpenArch-AI v0.2 preview")
+    choice = rs.ListBox(list(OPERATIONS), "Choose an architectural drawing tool", "OpenArch-AI v0.2 preview")
     if choice is None:
         return
     try:
@@ -423,8 +425,8 @@ def main():
             level_tool(Rhino, rs, sc.doc)
         elif choice == "Audit":
             audit(Rhino, rs, sc.doc)
-        elif choice in ("Grid", "LayerSetup"):
-            file = "04_plan_grid.py" if choice == "Grid" else "01_layer_setup.py"
+        elif choice == "LayerSetup":
+            file = "01_layer_setup.py"
             runpy.run_path(str(pathlib.Path(__file__).resolve().parent / file), run_name="__main__")
     except Exception as exc:
         print("OpenArch-AI: {}".format(exc))
